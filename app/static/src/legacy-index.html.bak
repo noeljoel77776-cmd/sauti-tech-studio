@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sauti Studio</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--blue:#0a3d91;--navy:#061f52;--yellow:#ffcc00;--bg:#f2f5fb;--card:#fff;--ink:#0d1b36;--muted:#64718c;--line:#e1e7f2;--soft:#eef2fa;--ok:#12a157;--bad:#d63c3c;--warn:#d98a00;--side:#061f52}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1222;--card:#121b2f;--ink:#e8edf7;--muted:#93a0bb;--line:#22304d;--soft:#18233b;--side:#050b18}}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+a{color:var(--blue)}@media (prefers-color-scheme:dark){a{color:#7fa6ff}}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:var(--side);color:#fff;padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.logo{font-weight:900;font-size:18px;letter-spacing:.3px;margin:2px 6px 14px}.logo b{background:var(--yellow);color:var(--navy);padding:3px 8px;border-radius:8px;margin-right:6px}
+.brandsel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:10px;padding:9px;width:100%;margin-bottom:10px;font:inherit}
+.brandsel option{color:#000}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:#c9d5f1;font:inherit;font-weight:600;padding:10px 12px;border-radius:10px;cursor:pointer;text-align:left}
+.nav button:hover{background:rgba(255,255,255,.06)}.nav button.on{background:var(--blue);color:#fff}
+.nav .ct{margin-left:auto;background:var(--yellow);color:var(--navy);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800}
+.sp{flex:1}
+.pause{border:0;border-radius:12px;padding:11px;cursor:pointer;width:100%;font:inherit;font-weight:800}
+main{padding:26px 30px;max-width:1280px;width:100%}
+h1{font-size:24px;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 20px}
+h3{margin:0 0 10px;font-size:15px}
+.grid{display:grid;gap:14px}.k{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}.two{grid-template-columns:1fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat .n{font-size:28px;font-weight:900;color:var(--blue)}@media (prefers-color-scheme:dark){.stat .n{color:#8fb0ff}}
+.stat .l{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;font:inherit;font-weight:700;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn.y{background:var(--yellow);color:var(--navy)}.btn.g{background:var(--soft);color:var(--ink)}.btn.r{background:transparent;color:var(--bad);border:1px solid var(--line)}
+.btn.sm{padding:6px 10px;font-size:12px}.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input,textarea,select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)}
+textarea{resize:vertical}
+label{font-size:12px;font-weight:700;color:var(--muted);display:block;margin:10px 0 5px}
+table{width:100%;border-collapse:collapse}td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-size:11px;text-transform:uppercase}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:var(--soft);color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.tag.review{background:#fff3d1;color:#9a6a00}.tag.scheduled{background:#e2ecff;color:var(--blue)}.tag.posted{background:#dff5e8;color:var(--ok)}
+.tag.failed{background:#fde4e4;color:var(--bad)}.tag.held{background:#fff0dc;color:var(--warn)}
+.muted{color:var(--muted)}.small{font-size:12px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--ink);color:var(--card)}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:8px 0}.strip img{height:160px;border-radius:8px;cursor:zoom-in;flex:none}
+video{width:100%;max-height:440px;border-radius:12px;background:#000}
+pre{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:10px;font-size:12px;max-height:280px;overflow:auto;margin:6px 0}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px;background:#c7cfdf}.dot.on{background:var(--ok)}
+.conn{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;flex-wrap:wrap}
+.conn .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;color:#fff;font-weight:900}
+.ig{background:linear-gradient(45deg,#f9a825,#e91e63,#7b1fa2)}.tt{background:#111}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}.day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:180px}
+.day h4{margin:0 0 8px;font-size:12px;color:var(--muted);text-transform:uppercase}.day.today{border-color:var(--blue);box-shadow:0 0 0 2px rgba(10,61,145,.15)}
+.ev{border-radius:10px;padding:8px;margin-bottom:8px;font-size:12px;cursor:pointer;background:var(--soft)}.ev b{display:block}
+.ev.posted{border-left:4px solid var(--ok)}.ev.scheduled{border-left:4px solid var(--blue)}
+.modal{position:fixed;inset:0;background:rgba(5,12,30,.6);display:none;align-items:flex-start;justify-content:center;z-index:30;overflow:auto;padding:40px 16px}
+.modal .box{background:var(--card);border-radius:18px;max-width:860px;width:100%;padding:24px;position:relative}
+.x{position:absolute;right:16px;top:12px;background:none;border:0;font-size:26px;cursor:pointer;color:var(--muted)}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:40}.lb img{max-height:92vh;max-width:92vw}
+.slideEd{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.bar{height:110px;display:flex;align-items:flex-end;gap:3px}.bar div{flex:1;background:var(--blue);border-radius:3px 3px 0 0;min-height:2px}
+.prev{display:flex;gap:8px;overflow-x:auto}.prev img{height:230px;border-radius:10px;cursor:zoom-in}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:12px 18px;border-radius:12px;font-weight:700;z-index:50;display:none;max-width:90vw}
+.hero{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;border:0}.hero .muted{color:#c9d5f1}
+.swatch{display:flex;gap:8px}.swatch input{height:42px;padding:3px}
+code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:12px;word-break:break-all}
+@media (max-width:860px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.nav{display:flex;flex-wrap:wrap}.nav button{width:auto}.two{grid-template-columns:1fr}.cal{grid-template-columns:1fr 1fr}main{padding:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="logo"><b>SAUTI</b>Studio</div>
+  <select class="brandsel" id="brandSel"></select>
+  <div class="nav" id="nav"></div>
+  <div class="sp"></div>
+  <button class="pause" id="pauseBtn" onclick="togglePause()">…</button>
+</aside>
+<main id="view"></main>
+</div>
+<div class="modal" id="modal"><div class="box"><button class="x" onclick="closeModal()">×</button><div id="mbody"></div></div></div>
+<div class="lb" id="lb" onclick="this.style.display='none'"><img id="lbimg" alt=""></div>
+<div class="toast" id="toast"></div>
+<script>
+const NAV=[["home","🏠","Home"],["create","✨","Create"],["posts","🗂","Posts"],["calendar","📅","Calendar"],["growth","💬","Comment → DM"],["money","💰","Money & Leads"],["brand","🎨","Brand & Accounts"],["settings","⚙️","Settings"],["activity","📜","Activity"]];
+let tab=(location.hash.slice(1)||"home"), BR=1, brands=[], paused=false, postFilter="review", counts={};
+try{BR=+localStorage.getItem("brand")||1}catch(e){}
+const $=s=>document.querySelector(s);
+const api=(u,o={})=>fetch(u,{headers:o.form?{}:{"Content-Type":"application/json"},...o,body:o.form?o.form:(o.body?JSON.stringify(o.body):undefined)}).then(async r=>{if(!r.ok){let t=await r.text();try{t=JSON.parse(t).detail||t}catch(e){}throw new Error(t)}return r.json()});
+const esc=s=>(s??"").toString().replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ago=t=>{if(!t)return"";const s=Date.now()/1000-t;return s<60?"just now":s<3600?Math.floor(s/60)+"m ago":s<86400?Math.floor(s/3600)+"h ago":Math.floor(s/86400)+"d ago"};
+const when=t=>t?new Date(t*1000).toLocaleString([], {weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+const B=()=>brands.find(b=>b.id==BR)||brands[0]||{};
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",3800)}
+function zoom(src){$("#lbimg").src=src;$("#lb").style.display="flex"}
+function modal(h){$("#mbody").innerHTML=h;$("#modal").style.display="flex"}
+function closeModal(){$("#modal").style.display="none"}
+function go(t){tab=t;location.hash=t;nav();render()}
+function setBrand(id){BR=+id;try{localStorage.setItem("brand",BR)}catch(e){}render()}
+async function loadBrands(){brands=await api("/api/brands");if(!brands.find(b=>b.id==BR))BR=brands[0].id;
+  const s=$("#brandSel");s.innerHTML=brands.map(b=>`<option value="${b.id}" ${b.id==BR?"selected":""}>${esc(b.name)} ${esc(b.handle)}</option>`).join("")+`<option value="new">＋ Add brand…</option>`;
+  s.onchange=e=>{if(e.target.value=="new"){e.target.value=BR;newBrand()}else setBrand(e.target.value)}}
+function nav(){$("#nav").innerHTML=NAV.map(([k,i,l])=>`<button class="${k==tab?"on":""}" onclick="go('${k}')"><span>${i}</span>${l}${k=="posts"&&counts.review?`<span class="ct">${counts.review}</span>`:""}</button>`).join("")}
+async function togglePause(){const r=await api("/api/pause",{method:"POST",body:{paused:!paused}});paused=r.paused;pauseUI();toast(paused?"Autopilot paused. Nothing will be posted.":"Autopilot running")}
+function pauseUI(){const b=$("#pauseBtn");b.textContent=paused?"▶  Resume autopilot":"⏸  Autopilot is ON";b.style.background=paused?"#fde4e4":"var(--yellow)";b.style.color=paused?"var(--bad)":"var(--navy)"}
+const AFTER={};
+async function render(){
+  const v=$("#view");
+  try{await loadBrands();const o=await api(`/api/overview?brand=${BR}`);paused=o.paused;counts=o;pauseUI();nav();v.innerHTML=await VIEWS[tab](o);if(AFTER[tab])AFTER[tab]()}
+  catch(e){v.innerHTML=`<div class="card">Something went wrong: ${esc(e.message)}</div>`}
+}
+const acc=(o,p)=>o.accounts[p];
+const WORKING=["researching","writing","designing","animating","publishing"];
+const VIEWS={
+async home(o){
+  const b=B(), h=o.followers_hist, mx=Math.max(1,...h.map(x=>x[1]||0)), mn=Math.min(...h.map(x=>x[1]||0),mx);
+  const anyConn=acc(o,"instagram").connected||acc(o,"tiktok").connected;
+  return `<h1>Habari! 👋</h1><p class="sub">${esc(b.name)}: autopilot ${paused?"<b style='color:var(--bad)'>is paused</b>":"is finding trends, creating and posting for you"}.</p>
+  ${!anyConn?`<div class="card hero" style="margin-bottom:14px"><h3>Step 1: connect your accounts</h3><p class="muted">Log in to Instagram and TikTok once. After that the studio posts for you.</p><button class="btn y" onclick="go('brand')">Connect accounts →</button></div>`:""}
+  <div class="grid k">
+   <div class="card stat"><div class="n">${o.followers??"–"}</div><div class="l">Followers ${o.followers_7d?`(+${o.followers_7d} 7d)`:""}</div></div>
+   <div class="card stat"><div class="n">${o.posted}</div><div class="l">Posted</div></div>
+   <div class="card stat"><div class="n">${o.scheduled}</div><div class="l">Scheduled</div></div>
+   <div class="card stat"><div class="n">${o.review}</div><div class="l">Need review</div></div>
+   <div class="card stat"><div class="n">${o.dms_24h}</div><div class="l">Auto DMs 24h</div></div>
+   <div class="card stat"><div class="n">${o.clicks}</div><div class="l">Link clicks</div></div>
+   <div class="card stat"><div class="n">${o.leads}</div><div class="l">Leads</div></div>
+  </div>
+  <div class="grid two" style="margin-top:14px">
+   <div class="card"><h3>✨ Make a post about anything</h3><div class="muted small">Type a topic in any language. The agents research it, write it in Swahili, design it, add the voice and make the video.</div>
+    <div class="row" style="margin-top:10px"><input id="ct" placeholder="mf. Jinsi ya kutumia AI kutafuta kazi" style="flex:1" onkeydown="if(event.key=='Enter')customTopic()"><button class="btn y" onclick="customTopic()">Create</button></div>
+    ${o.in_progress?`<div class="small" style="margin-top:10px">⏳ ${o.in_progress} post(s) being made right now…</div>`:""}</div>
+   <div class="card"><h3>Next post</h3>${o.next_post?`<b>${esc(o.next_post.title)}</b><div class="muted">${when(o.next_post.at)}</div><div class="row" style="margin-top:10px"><button class="btn g sm" onclick="go('calendar')">Open calendar</button></div>`:`<div class="muted">Nothing scheduled yet. ${o.topics_new} fresh trends waiting.</div>`}
+    <div class="small muted" style="margin-top:12px">Posting times: <b>${o.best_hours.map(h=>h+":00").join(" · ")}</b> (adjusts to your results)</div></div>
+  </div>
+  <div class="grid two" style="margin-top:14px">
+   <div class="card"><h3>Accounts</h3>
+    <div><span class="dot ${acc(o,"instagram").connected?"on":""}"></span>Instagram ${acc(o,"instagram").username?"@"+esc(acc(o,"instagram").username):""} <span class="muted small">${acc(o,"instagram").mode||""}</span></div>
+    <div style="margin-top:6px"><span class="dot ${acc(o,"tiktok").connected?"on":""}"></span>TikTok ${esc(acc(o,"tiktok").username||"")} <span class="muted small">${acc(o,"tiktok").mode||""}</span></div>
+    <div style="margin-top:6px"><span class="dot ${acc(o,"instagram").dm_automation?"on":""}"></span>Comment → DM ${acc(o,"instagram").dm_automation?"active":"<span class='muted small'>needs official Instagram connect</span>"}</div></div>
+   <div class="card"><h3>Follower growth</h3>${h.length>1?`<div class="bar">${h.map(x=>`<div title="${x[1]}" style="height:${8+92*((x[1]-mn)/Math.max(1,mx-mn))}%"></div>`).join("")}</div>`:`<div class="muted">Shows here once Instagram is connected with the official login (updates every 3h).</div>`}</div>
+  </div>`;
+},
+async create(){
+  const t=await api(`/api/topics?brand=${BR}`);
+  return `<h1>Create</h1><p class="sub">Pick a trending topic, or type your own idea.</p>
+  <div class="card" style="margin-bottom:14px"><div class="row"><input id="ct" placeholder="Your own topic or idea…" style="flex:2" onkeydown="if(event.key=='Enter')customTopic()"><input id="ca" placeholder="Angle (optional)" style="flex:1"><button class="btn y" onclick="customTopic()">Create post</button></div></div>
+  <div class="row" style="margin-bottom:10px"><h3 style="flex:1;margin:0">🔥 Trending now</h3><button class="btn" onclick="api('/api/scout?brand=${BR}',{method:'POST'}).then(()=>toast('Scanning trends… refresh in about a minute'))">Scan trends now</button></div>
+  <div class="card"><table><tr><th>Score</th><th>Topic</th><th>Source</th><th></th></tr>
+  ${t.map(x=>`<tr><td><b style="font-size:18px">${Math.round(x.score)}</b></td><td><a href="${esc(x.url.startsWith("http")?x.url:"#")}" target="_blank" rel="noopener">${esc(x.title)}</a><div class="muted small">${esc(x.summary)}</div></td>
+  <td class="small">${esc(x.source)}<div class="muted">${ago(x.created)}</div></td>
+  <td>${x.status=="new"?`<div class="row"><button class="btn y sm" onclick="produce(${x.id})">Create</button><button class="btn g sm" onclick="api('/api/topics/${x.id}/skip',{method:'POST'}).then(render)">Skip</button></div>`:`<span class="tag">${x.status}</span>`}</td></tr>`).join("")||"<tr><td colspan=4 class=muted>No topics yet. Click Scan trends now.</td></tr>"}
+  </table></div>`;
+},
+async posts(){
+  const F=[["review","Needs review"],["scheduled","Scheduled"],["posted","Posted"],["working","In progress"],["held","Held"],["failed","Failed"]];
+  let c=await api(`/api/content?brand=${BR}`);
+  c=c.filter(x=>postFilter=="working"?WORKING.includes(x.status):x.status==postFilter);
+  window._posts=c;
+  const card=x=>{const p=x.plan||{};const busy=WORKING.includes(x.status);return `<div class="card">
+   <div class="row"><span class="tag ${x.status}">${busy?"⏳ "+x.status:x.status}</span><span class="muted small">#${x.id} · ${ago(x.created)}</span>${x.scheduled&&x.status=="scheduled"?`<span class="small"><b>📅 ${when(x.scheduled)}</b></span>`:""}</div>
+   <h3 style="margin:10px 0 2px">${esc(p.title_sw||x.topic)}</h3><div class="muted small">${esc(x.topic||"")}</div>
+   ${x.error?`<div class="small" style="color:${x.status=="failed"?"var(--bad)":"var(--warn)"};margin-top:6px">${esc(x.error)}</div>`:""}
+   ${x.slides.length&&!busy?`<div class="strip">${x.slides.map(s=>`<img src="${s}" onclick="zoom('${s}')" alt="">`).join("")}</div>`:""}
+   ${x.video_url&&!busy?`<video controls preload="metadata" src="${x.video_url}"></video>`:""}
+   ${x.caption?`<details><summary class="small"><b>Caption · keyword “${esc(x.keyword)}”</b></summary><pre>${esc(x.caption)}</pre><pre>DM: ${esc(p.dm_text_sw)}\nLink: ${esc(p.resource_url)}\n💰 ${esc(p.offer_idea)}</pre></details>`:""}
+   <details><summary class="small"><b>Research & sources</b></summary><pre data-r="${x.id}">loading…</pre></details>
+   <div class="row" style="margin-top:12px">
+    ${x.status=="review"?`<button class="btn y" onclick="approve(${x.id})">✓ Approve & schedule</button><button class="btn" onclick="pub(${x.id})">Post now</button>`:""}
+    ${x.status=="scheduled"?`<button class="btn" onclick="pub(${x.id})">Post now</button><button class="btn g" onclick="resched(${x.id},${x.scheduled})">Reschedule</button><button class="btn g" onclick="api('/api/content/${x.id}/unschedule',{method:'POST'}).then(render)">Unschedule</button>`:""}
+    ${x.status=="held"?`<button class="btn y" onclick="approve(${x.id})">Facts OK → make it</button>`:""}
+    ${x.status=="failed"&&x.slides.length?`<button class="btn" onclick="pub(${x.id})">Retry posting</button>`:""}
+    ${x.plan&&!busy&&x.status!="posted"?`<button class="btn g" onclick="editPost(${x.id})">✏️ Edit</button><button class="btn g" onclick="revisePost(${x.id})">🪄 Ask AI to change</button>`:""}
+    <button class="btn r sm" onclick="if(confirm('Delete this post?'))api('/api/content/${x.id}',{method:'DELETE'}).then(render)">Delete</button>
+   </div></div>`};
+  return `<h1>Posts</h1><p class="sub">Everything the agents made. Edit anything before it goes out.</p>
+  <div class="tabs">${F.map(([k,l])=>`<button class="${k==postFilter?"on":""}" onclick="postFilter='${k}';render()">${l}</button>`).join("")}</div>
+  ${c.length?`<div class="posts">${c.map(card).join("")}</div>`:`<div class="card muted">Nothing here.</div>`}`;
+},
+async calendar(){
+  const c=(await api(`/api/content?brand=${BR}`)).filter(x=>x.status=="scheduled"||x.status=="posted");
+  const start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-1);
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(start);d.setDate(d.getDate()+i);return d});
+  const today=new Date().toDateString(), ts=x=>x.status=="posted"?x.posted:x.scheduled;
+  return `<h1>Calendar</h1><p class="sub">Yesterday and the next 6 days. Click a scheduled post to move it.</p>
+  <div class="cal">${days.map(d=>{const items=c.filter(x=>new Date(ts(x)*1000).toDateString()==d.toDateString()).sort((a,b)=>ts(a)-ts(b));
+   return `<div class="day ${d.toDateString()==today?"today":""}"><h4>${d.toLocaleDateString([], {weekday:"short",day:"numeric",month:"short"})}</h4>
+   ${items.map(x=>`<div class="ev ${x.status}" ${x.status=="scheduled"?`onclick="resched(${x.id},${x.scheduled})"`:""}><b>${new Date(ts(x)*1000).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</b>${esc((x.plan||{}).title_sw||"")}<div class="muted">${x.status}</div></div>`).join("")||`<div class="muted small">—</div>`}</div>`}).join("")}</div>`;
+},
+async growth(o){
+  const [r,d]=await Promise.all([api(`/api/rules?brand=${BR}`),api(`/api/dms?brand=${BR}`)]);
+  const live=acc(o,"instagram").dm_automation;
+  return `<h1>Comment → DM</h1><p class="sub">Like ManyChat: someone comments a keyword, gets your link in their DMs, and gets a public reply.</p>
+  ${live?"":`<div class="card" style="border-color:var(--warn);margin-bottom:14px"><b>⚠️ Not active yet.</b> Automatic DMs only work with the <b>official Instagram connection</b>. Browser login is for posting only, because automating DMs through the website gets accounts blocked. <a href="#brand">Connect officially →</a></div>`}
+  <div class="card muted small" style="margin-bottom:14px">Every post gets its own keyword automatically (shown on the last slide and in the caption). Add always-on keywords below.</div>
+  <div class="grid two"><div class="card"><h3>New keyword</h3>
+   <label>Keyword people comment</label><input id="kw" placeholder="NATAKA">
+   <label>Link to send</label><input id="kl" placeholder="https://…">
+   <label>DM message ({link} = tracked link)</label><textarea id="kd" rows=3>Mambo! 🙌 Asante kwa ku-comment. Hii hapa link uliyoomba: {link}</textarea>
+   <label>Public reply (optional)</label><input id="kp" placeholder="Nimekutumia DM 📩">
+   <button class="btn y" style="margin-top:12px" onclick="addRule()">Save keyword</button></div>
+  <div class="card"><h3>Active keywords</h3><table><tr><th>Keyword</th><th>DMs</th><th></th></tr>
+   ${r.map(x=>`<tr><td><b>${esc(x.keyword)}</b><div class="muted small">${esc(x.link_url||"")}</div></td><td>${x.hits}</td><td><button class="btn r sm" onclick="api('/api/rules/${x.id}',{method:'DELETE'}).then(render)">Remove</button></td></tr>`).join("")||"<tr><td class=muted colspan=3>Only the per-post keywords for now.</td></tr>"}
+   </table>${live?`<button class="btn g" style="margin-top:10px" onclick="api('/api/growth/poll?brand=${BR}',{method:'POST'}).then(()=>{toast('Checking comments…');setTimeout(render,4000)})">Check comments now</button>`:""}</div></div>
+  <div class="card" style="margin-top:14px"><h3>DM log</h3><table><tr><th>User</th><th>Comment</th><th>Keyword</th><th>Status</th><th>When</th></tr>
+  ${d.map(x=>`<tr><td>@${esc(x.username)}</td><td>${esc(x.text)}</td><td>${esc(x.keyword)}</td><td class="small">${esc(x.status)}</td><td class="small">${ago(x.created)}</td></tr>`).join("")||"<tr><td class=muted colspan=5>No DMs yet.</td></tr>"}</table></div>`;
+},
+async money(o){
+  const [l,leads]=await Promise.all([api(`/api/links?brand=${BR}`),api(`/api/leads?brand=${BR}`)]);
+  const bio=(o.public_url?o.public_url.replace(/\/$/,""):location.origin)+"/bio/"+B().slug;
+  return `<h1>Money & Leads</h1><p class="sub">Offers, tracked links, your link-in-bio page, and WhatsApp leads.</p>
+  <div class="grid two">
+  <div class="card"><h3>💼 Add an offer or affiliate link</h3><div class="muted small">The money agent adds the best-matching offer to DMs automatically, using the words in the name.</div>
+   <label>Offer name (include topic words, e.g. "Kozi ya AI ChatGPT")</label><input id="ol">
+   <div class="row"><div style="flex:2"><label>Link</label><input id="ou" placeholder="https://…"></div><div style="flex:1"><label>Price (optional)</label><input id="op" placeholder="TSh 20,000"></div></div>
+   <button class="btn y" style="margin-top:12px" onclick="addOffer()">Add offer</button></div>
+  <div class="card"><h3>🔗 Link in bio</h3><div class="muted small">Put this in your TikTok and Instagram bio. It shows your latest posts, offers and WhatsApp, and collects leads.</div>
+   <pre>${esc(bio)}</pre>${o.public_url?"":`<div class="small" style="color:var(--warn)">This link only works on this Mac until you set a Public URL in Settings.</div>`}
+   <div class="row" style="margin-top:8px"><a class="btn g" href="/bio/${esc(B().slug)}" target="_blank" rel="noopener">Preview</a><button class="btn g" onclick="copyText('${esc(bio)}')">Copy</button></div></div></div>
+  <div class="card" style="margin-top:14px"><div class="row"><h3 style="flex:1">📲 Leads (${leads.length})</h3><a class="btn g sm" href="/api/leads.csv?brand=${BR}">Export CSV</a></div>
+   <table><tr><th>Name</th><th>WhatsApp</th><th>Interest</th><th>When</th></tr>${leads.slice(0,50).map(x=>`<tr><td>${esc(x.name)}</td><td><a href="https://wa.me/${esc(x.phone.replace(/\D/g,""))}" target="_blank" rel="noopener">${esc(x.phone)}</a></td><td>${esc(x.interest)}</td><td class="small">${ago(x.created)}</td></tr>`).join("")||"<tr><td class=muted colspan=4>Leads from your bio page appear here.</td></tr>"}</table></div>
+  <div class="card" style="margin-top:14px"><h3>Tracked links</h3><table><tr><th>Name</th><th>Type</th><th>Clicks</th><th>Short link</th><th></th></tr>
+  ${l.map(x=>`<tr><td>${esc(x.label)}${x.price?` <span class="tag">${esc(x.price)}</span>`:""}<div class="muted small">${esc(x.url)}</div></td><td><span class="tag">${x.kind}</span></td><td><b>${x.clicks}</b></td><td class="small">${esc(x.short)}</td><td><button class="btn r sm" onclick="api('/api/links/${x.code}',{method:'DELETE'}).then(render)">Remove</button></td></tr>`).join("")||"<tr><td class=muted colspan=5>No links yet.</td></tr>"}</table></div>`;
+},
+async brand(o){
+  const b=B(); const f=(k,l,ph="")=>`<label>${l}</label><input id="b_${k}" value="${esc(b[k])}" placeholder="${esc(ph)}">`;
+  const sel=(k,l,opts)=>`<label>${l}</label><select id="b_${k}" onchange="livePreview()">${opts.map(([v,t])=>`<option value="${v}" ${String(b[k])==v?"selected":""}>${t}</option>`).join("")}</select>`;
+  const connBox=(p,icon,cls,name)=>{const a=acc(o,p);return `<div class="conn"><div class="ic ${cls}">${icon}</div><div style="flex:1;min-width:140px"><b>${name}</b>
+    <div class="small muted">${a.connected?`Connected${a.username?" as "+esc(a.username):""} · ${a.mode=="api"?"official":"browser login"}`:"Not connected"}</div></div>
+    ${a.connected?`<button class="btn r sm" onclick="disconnect('${p}')">Disconnect</button>`:`<button class="btn y sm" onclick="connect('${p}','browser')">Log in</button><button class="btn g sm" onclick="connect('${p}','api')">Official connect</button>`}</div>`};
+  return `<h1>Brand & Accounts</h1><p class="sub">How ${esc(b.name)} looks, sounds, and where it posts.</p>
+  <div class="grid two">
+   <div class="card"><h3>🔌 Accounts</h3>
+    ${connBox("instagram","◎","ig","Instagram")}${connBox("tiktok","♪","tt","TikTok")}
+    <div class="small muted"><b>Log in</b> opens a Chrome window. Log in the normal way, and the studio remembers it and posts for you.<br><br><b>Official connect</b> uses Instagram's or TikTok's own approval screen. It's required for automatic DMs and needs developer keys in Settings.</div></div>
+   <div class="card"><h3>🗓 Posting</h3>
+    ${sel("approval","When a post is ready",[["auto","Post automatically at the next slot"],["review","Wait for my approval"]])}
+    <div class="row"><div style="flex:1">${f("posts_per_day","Posts per day")}</div><div style="flex:2">${f("post_hours","Posting hours (24h)","9,13,19")}</div></div>
+    ${sel("active","Autopilot for this brand",[["1","On"],["0","Off"]])}
+    <button class="btn y" style="margin-top:14px" onclick="saveBrand()">Save</button></div>
+  </div>
+  <div class="grid two" style="margin-top:14px">
+   <div class="card"><h3>🧠 Identity</h3>${f("name","Brand name")}${f("handle","Handle","@yourname")}
+    <label>Niche (what you post about)</label><textarea id="b_niche" rows=2>${esc(b.niche)}</textarea>
+    ${f("audience","Audience","young Tanzanians and East Africans")}${f("whatsapp","WhatsApp number (for bio page)","2557…")}
+    <label>Extra news feeds (RSS, one per line, optional)</label><textarea id="b_feeds" rows=2>${esc(b.feeds)}</textarea>
+    <button class="btn y" style="margin-top:14px" onclick="saveBrand()">Save</button></div>
+   <div class="card"><h3>🎨 Look</h3>
+    <div class="swatch"><div style="flex:1"><label>Main</label><input type="color" id="b_primary_color" value="${b.primary_color}" oninput="livePreview()"></div><div style="flex:1"><label>Dark</label><input type="color" id="b_dark_color" value="${b.dark_color}" oninput="livePreview()"></div><div style="flex:1"><label>Accent</label><input type="color" id="b_accent_color" value="${b.accent_color}" oninput="livePreview()"></div></div>
+    <div class="row"><div style="flex:1">${sel("carousel_style","Carousel style",[["bold","Bold gradient"],["clean","Clean light"],["news","News dark"]])}</div><div style="flex:1">${sel("video_style","Video style",[["kinetic","Kinetic"],["news","News studio"]])}</div></div>
+    <label>Logo (PNG, optional)</label><div class="row">${b.logo_url?`<img src="${b.logo_url}" style="height:40px;border-radius:8px" alt="">`:""}<input type="file" id="logo" accept="image/png,image/jpeg,image/webp" style="flex:1" onchange="uploadLogo()"></div>
+    <div class="row" style="margin-top:12px"><button class="btn y" onclick="saveBrand()">Save look</button><span class="muted small">Live preview ↓</span></div>
+    <div class="prev" id="prev" style="margin-top:12px"></div></div>
+  </div>
+  ${brands.length>1?`<div style="margin-top:18px"><button class="btn r" onclick="delBrand()">Delete this brand</button></div>`:""}`;
+},
+async settings(){
+  const s=await api("/api/settings");
+  const f=(k,l,ph="")=>`<label>${l}</label><input data-k="${k}" value="${esc(s[k])}" placeholder="${esc(ph)}">`;
+  return `<h1>Settings</h1><p class="sub">Shared by all brands.</p>
+  <div class="grid two">
+   <div class="card"><h3>🌍 Public URL <span class="muted small">(optional)</span></h3><div class="muted small">Needed for tracked links, the bio page on phones, official Instagram posting and official connect. Free option: <code>ngrok http --url=YOURNAME.ngrok-free.app 8800</code></div>
+    ${f("PUBLIC_BASE_URL","Public URL","https://yourname.ngrok-free.app")}
+    ${f("SCOUT_EVERY_MIN","Look for trends every (minutes)")}</div>
+   <div class="card"><h3>🔑 Developer apps <span class="muted small">(for Official connect; set up once by the owner)</span></h3>
+    ${f("META_APP_ID","Meta (Instagram) App ID")}${f("META_APP_SECRET","Meta App Secret")}
+    <div class="small muted">Redirect URL to paste in Meta: <code>${esc(s.redirects.instagram)}</code></div>
+    ${f("TIKTOK_CLIENT_KEY","TikTok Client Key")}${f("TIKTOK_CLIENT_SECRET","TikTok Client Secret")}
+    <div class="small muted">Redirect URL to paste in TikTok: <code>${esc(s.redirects.tiktok)}</code></div></div>
+  </div>
+  <div class="row" style="margin-top:14px"><button class="btn y" onclick="saveSettings()">Save</button><button class="btn" onclick="runChecks()">Test everything</button></div>
+  <pre id="chk" style="margin-top:12px">Press “Test everything” to check the brain, video engine, accounts and public URL.</pre>`;
+},
+async activity(){
+  const l=await api(`/api/logs?brand=${BR}`);
+  return `<h1>Activity</h1><p class="sub">What the agents are doing.</p><div class="card"><table>${l.map(x=>`<tr><td class="small muted" style="white-space:nowrap">${ago(x.t)}</td><td><span class="tag">${esc(x.agent)}</span></td><td class="small" style="color:${x.level=="error"?"var(--bad)":x.level=="warn"?"var(--warn)":"inherit"}">${esc(x.msg)}</td></tr>`).join("")}</table></div>`;
+}};
+AFTER.brand=()=>livePreview(true);
+// ---------- actions ----------
+function copyText(t){try{navigator.clipboard.writeText(t);toast("Copied")}catch(e){toast(t)}}
+async function produce(id){await api(`/api/topics/${id}/produce`,{method:"POST"});toast("Agents started: research → Swahili → design → voice → video (3–6 min)");render()}
+async function customTopic(){const t=$("#ct").value.trim();if(!t)return;await api("/api/topics/custom",{method:"POST",body:{title:t,angle:($("#ca")||{}).value||"",brand:BR}});toast("Started! It'll show up in Posts in a few minutes.");$("#ct").value=""}
+async function pub(id){await api(`/api/content/${id}/publish`,{method:"POST"});toast("Posting… check Activity for progress");setTimeout(render,1500)}
+async function approve(id){await api(`/api/content/${id}/approve`,{method:"POST"});toast("Approved and scheduled");render()}
+function resched(id,ts){const d=new Date((ts||Date.now()/1000+3600)*1000);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
+  modal(`<h2>Reschedule</h2><label>Post at</label><input type="datetime-local" id="rs" value="${d.toISOString().slice(0,16)}"><div class="row" style="margin-top:14px"><button class="btn y" onclick="doResched(${id})">Save</button></div>`)}
+async function doResched(id){const t=new Date($("#rs").value).getTime()/1000;await api(`/api/content/${id}/schedule`,{method:"POST",body:{at:t}});closeModal();toast("Rescheduled");render()}
+function revisePost(id){modal(`<h2>🪄 Ask AI to change this post</h2><p class="muted">Say what to change. The writer rewrites the text, then the design, voice and video are made again.</p><textarea id="fb" rows=4 placeholder="mf. Make it funnier, shorter, add a tip about M-Pesa, use the keyword NATAKA"></textarea><div class="row" style="margin-top:12px"><button class="btn y" onclick="doRevise(${id})">Rewrite</button></div>`)}
+async function doRevise(id){await api(`/api/content/${id}/revise`,{method:"POST",body:{feedback:$("#fb").value}});closeModal();toast("Rewriting… about 3–5 minutes");postFilter="working";render()}
+function editPost(id){const x=window._posts.find(p=>p.id==id),p=x.plan;
+  modal(`<h2>✏️ Edit post #${id}</h2>
+  <div class="row"><div style="flex:2"><label>Title</label><input id="e_title" value="${esc(p.title_sw)}"></div><div style="flex:1"><label>Keyword</label><input id="e_kw" value="${esc(x.keyword)}"></div></div>
+  <label>Hook</label><input id="e_hook" value="${esc(p.hook_sw)}">
+  <h3 style="margin-top:16px">Slides</h3>${p.slides.map((s,i)=>`<div class="slideEd"><div class="row"><b>${i+1}</b><input data-sh="${i}" value="${esc(s.heading)}" style="flex:1"><input data-se="${i}" value="${esc(s.emoji)}" style="width:70px"></div><textarea data-sb="${i}" rows=2 style="margin-top:6px">${esc(s.body)}</textarea></div>`).join("")}
+  <h3 style="margin-top:16px">Video scenes (voice-over)</h3>${p.scenes.map((s,i)=>`<div class="slideEd"><input data-vo="${i}" value="${esc(s.on_screen)}" placeholder="On-screen text"><textarea data-vv="${i}" rows=2 style="margin-top:6px">${esc(s.voiceover)}</textarea></div>`).join("")}
+  <label>Caption</label><textarea id="e_cap" rows=6>${esc(x.caption)}</textarea>
+  <label>DM message ({link} = link)</label><textarea id="e_dm" rows=2>${esc(p.dm_text_sw)}</textarea>
+  <label>Link to send</label><input id="e_url" value="${esc(p.resource_url)}">
+  <div class="row" style="margin-top:14px"><button class="btn y" onclick="saveEdit(${id})">Save & re-render</button><span class="muted small">Re-rendering takes 2–4 minutes (new voice and video).</span></div>`)}
+async function saveEdit(id){const x=window._posts.find(p=>p.id==id),p=JSON.parse(JSON.stringify(x.plan));
+  p.slides.forEach((s,i)=>{s.heading=$(`[data-sh="${i}"]`).value;s.body=$(`[data-sb="${i}"]`).value;s.emoji=$(`[data-se="${i}"]`).value});
+  p.scenes.forEach((s,i)=>{s.on_screen=$(`[data-vo="${i}"]`).value;s.voiceover=$(`[data-vv="${i}"]`).value});
+  await api(`/api/content/${id}`,{method:"PUT",body:{title_sw:$("#e_title").value,hook_sw:$("#e_hook").value,slides:p.slides,scenes:p.scenes,caption:$("#e_cap").value,keyword:$("#e_kw").value,dm_text_sw:$("#e_dm").value,resource_url:$("#e_url").value}});
+  closeModal();toast("Saved, re-rendering…");postFilter="working";render()}
+async function addRule(){await api("/api/rules",{method:"POST",body:{brand:BR,keyword:$("#kw").value,link:$("#kl").value,dm_text:$("#kd").value,public_reply:$("#kp").value}});toast("Keyword saved");render()}
+async function addOffer(){await api("/api/links",{method:"POST",body:{brand:BR,label:$("#ol").value,url:$("#ou").value,price:$("#op").value,kind:"offer"}});toast("Offer added");render()}
+const BF=["name","handle","niche","audience","whatsapp","feeds","primary_color","dark_color","accent_color","carousel_style","video_style","posts_per_day","post_hours","approval","active"];
+function brandForm(){const b={};BF.forEach(k=>{const el=$("#b_"+k);if(el)b[k]=el.value});return b}
+async function saveBrand(){await api(`/api/brands/${BR}`,{method:"PUT",body:brandForm()});toast("Saved");render()}
+async function delBrand(){if(!confirm("Delete brand "+B().name+"?"))return;await api(`/api/brands/${BR}`,{method:"DELETE"});BR=brands.find(b=>b.id!=BR).id;try{localStorage.setItem("brand",BR)}catch(e){}render()}
+let _pv;function livePreview(now){clearTimeout(_pv);_pv=setTimeout(async()=>{const el=$("#prev");if(!el)return;try{const r=await api(`/api/brands/${BR}/preview`,{method:"POST",body:brandForm()});el.innerHTML=r.slides.map(s=>`<img src="${s}" onclick="zoom('${s}')" alt="">`).join("")}catch(e){}},now===true?0:500)}
+async function uploadLogo(){const f=$("#logo").files[0];if(!f)return;const fd=new FormData();fd.append("file",f);await api(`/api/brands/${BR}/logo`,{method:"POST",form:fd});toast("Logo saved");render()}
+function newBrand(){modal(`<h2>＋ New brand</h2><p class="muted">Each brand has its own accounts, look, niche and autopilot.</p>
+  <label>Brand name</label><input id="nb_name" placeholder="mf. Pesa Smart"><label>Handle</label><input id="nb_handle" placeholder="@pesasmart">
+  <label>Niche</label><input id="nb_niche" placeholder="personal finance, M-Pesa, saving, side hustles"><label>Audience</label><input id="nb_aud" value="young Tanzanians and East Africans">
+  <div class="row" style="margin-top:14px"><button class="btn y" onclick="createBrand()">Create brand</button></div>`)}
+async function createBrand(){const r=await api("/api/brands",{method:"POST",body:{name:$("#nb_name").value,handle:$("#nb_handle").value,niche:$("#nb_niche").value,audience:$("#nb_aud").value}});closeModal();BR=r.id;try{localStorage.setItem("brand",BR)}catch(e){}go("brand")}
+async function connect(p,mode){
+  const name=p=="instagram"?"Instagram":"TikTok";
+  try{const r=await api(`/api/brands/${BR}/connect/${p}`,{method:"POST",body:{mode}});
+    if(r.url){window.open(r.url,"_blank");modal(`<h2>Finish in the new tab</h2><p>Approve access on ${name}, then come back here.</p><button class="btn y" onclick="closeModal();render()">I'm done</button>`);return}
+    modal(`<h2>Log in to ${name}</h2><p>A Chrome window opened. Log in the normal way, including any 2-step code. It closes by itself once you're in.</p><p class="muted" id="cst">Waiting for login…</p>`);
+    const iv=setInterval(async()=>{try{const s=await api(`/api/brands/${BR}/connect/${p}/status`);
+      if(s.state=="done"){clearInterval(iv);closeModal();toast(name+" connected ✓");render()}
+      else if(s.state&&s.state.startsWith("error")){clearInterval(iv);const el=$("#cst");if(el)el.textContent=s.state}}catch(e){}},2500);
+  }catch(e){modal(`<h2>Official connect isn't set up yet</h2><p>${esc(e.message)}</p><p class="muted">Use <b>Log in</b> instead to start posting right away, or add your developer app keys in Settings.</p><button class="btn y" onclick="closeModal();go('settings')">Open Settings</button>`)}}
+async function disconnect(p){if(!confirm("Disconnect "+p+"?"))return;await api(`/api/brands/${BR}/disconnect/${p}`,{method:"POST"});render()}
+async function saveSettings(){const b={};document.querySelectorAll("[data-k]").forEach(i=>b[i.dataset.k]=i.value);await api("/api/settings",{method:"POST",body:b});toast("Saved");render()}
+async function runChecks(){$("#chk").textContent="Testing… (the brain check takes about 15 s)";const r=await api(`/api/checks?brand=${BR}`);$("#chk").textContent=Object.entries(r).map(([k,v])=>`${String(v).startsWith("ok")?"✅":"⚠️"}  ${k}: ${v}`).join("\n")}
+document.addEventListener("toggle",e=>{const p=e.target.querySelector&&e.target.querySelector("pre[data-r]");if(p&&e.target.open&&p.textContent=="loading…")fetch(`/api/content/${p.dataset.r}/research`).then(r=>r.text()).then(t=>p.textContent=t||"(none)")},true);
+document.addEventListener("keydown",e=>{if(e.key=="Escape")closeModal()});
+window.addEventListener("hashchange",()=>{const t=location.hash.slice(1);if(t&&t!=tab&&VIEWS[t]){tab=t;render()}});
+if(!VIEWS[tab])tab="home";
+render();
+setInterval(()=>{if(!["home","posts","activity","calendar"].includes(tab))return;if($("#modal").style.display=="flex")return;if([...document.querySelectorAll("video")].some(v=>!v.paused))return;if(document.activeElement&&document.activeElement.matches("input,textarea,select"))return;if([...document.querySelectorAll("details")].some(d=>d.open))return;render()},15000);
+</script>
+</body>
+</html>

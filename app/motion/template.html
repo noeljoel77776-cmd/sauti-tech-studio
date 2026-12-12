@@ -1,0 +1,94 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"MontX";font-weight:700;src:url(fonts/montserrat-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"MontX";font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"MontX";font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"InterX";font-weight:400;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"InterX";font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"InterX";font-weight:800;src:url(fonts/inter-latin-800-normal.woff2) format("woff2")}
+:root{--p:#0a3d91;--d:#061f52;--a:#ffcc00}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--d);font-family:"MontX",-apple-system,sans-serif;color:#fff}
+.layer{position:absolute;inset:0}
+#bg{background:radial-gradient(120% 80% at 50% 0%,var(--p) 0%,var(--d) 70%)}
+.blob{position:absolute;border-radius:50%;filter:blur(110px);opacity:.55}
+#grain{position:absolute;inset:-200px;opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+.scene{position:absolute;inset:0;visibility:hidden;will-change:transform,filter,opacity}
+.photo{position:absolute;inset:-60px;background-size:cover;background-position:center}
+.vign{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,rgba(0,0,0,0) 35%,rgba(0,0,0,.75) 100%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.85) 100%)}
+.head{position:absolute;left:70px;right:70px;text-align:center;font-weight:900;line-height:1.02;letter-spacing:-1px;text-transform:uppercase;text-shadow:0 8px 40px rgba(0,0,0,.45)}
+.w{display:inline-block;margin:0 .14em;will-change:transform,filter,opacity}
+.hl{color:var(--a)}
+.glass{position:absolute;left:60px;right:60px;border-radius:44px;padding:44px 50px;background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.22);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.kicker{display:inline-flex;align-items:center;gap:14px;background:var(--a);color:var(--d);font-weight:900;font-size:34px;padding:12px 26px;border-radius:999px;letter-spacing:1px}
+.dot{width:16px;height:16px;border-radius:50%;background:#e8342e}
+.bar{position:absolute;height:16px;border-radius:8px;background:var(--a)}
+.iconwrap{position:absolute;left:50%;top:700px;width:560px;height:560px;margin:-280px 0 0 -280px}
+.glow{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--a) 0%,rgba(0,0,0,0) 65%);opacity:.45}
+.ring{position:absolute;inset:30px}
+.icon{position:absolute;left:50%;top:50%;width:340px;height:340px;margin:-170px 0 0 -170px;object-fit:contain;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45))}
+.emoji{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:300px;line-height:1;font-family:"Apple Color Emoji"}
+.particle{position:absolute;border-radius:50%;background:var(--a)}
+.num{position:absolute;left:0;right:0;top:420px;text-align:center;font-weight:900;font-size:300px;letter-spacing:-8px;color:var(--a);text-shadow:0 20px 60px rgba(0,0,0,.4)}
+.browser{position:absolute;left:70px;right:70px;top:500px;height:720px;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 60px 120px rgba(0,0,0,.55);transform-origin:50% 0%}
+.browser .top{height:74px;background:#eef0f5;display:flex;align-items:center;padding:0 26px;gap:12px}
+.browser .top i{width:20px;height:20px;border-radius:50%;display:block}
+.browser .url{flex:1;margin-left:20px;height:44px;border-radius:22px;background:#fff;color:#556;font:600 26px "InterX";display:flex;align-items:center;padding:0 22px}
+.browser .shot{position:absolute;left:0;right:0;top:74px;background-size:100% auto;background-repeat:no-repeat;background-position:top center;height:1600px}
+.spot{position:absolute;border:6px solid var(--a);border-radius:22px;box-shadow:0 0 0 2000px rgba(0,0,0,.25),0 0 40px var(--a)}
+.credit{position:absolute;right:56px;top:146px;font:600 24px "InterX";color:rgba(255,255,255,.75);background:rgba(0,0,0,.35);padding:6px 14px;border-radius:12px}
+#cap{position:absolute;left:50px;right:50px;top:1300px;height:240px;text-align:center}
+.grp{position:absolute;left:0;right:0;top:0;visibility:hidden}
+.cw{display:inline-block;font-weight:900;font-size:76px;line-height:1.18;text-transform:uppercase;margin:0 14px;padding:2px 16px;border-radius:18px;color:#fff;
+  text-shadow:0 0 1px #000,0 4px 0 #000,0 6px 22px rgba(0,0,0,.65);-webkit-text-stroke:3px rgba(0,0,0,.85);paint-order:stroke fill}
+.cw.on{background:var(--a);color:var(--d);-webkit-text-stroke:0;text-shadow:none}
+#ui{position:absolute;inset:0;pointer-events:none}
+#prog{position:absolute;left:56px;right:56px;top:52px;height:10px;border-radius:5px;background:rgba(255,255,255,.22);overflow:hidden}
+#progf{height:100%;width:0;background:var(--a);border-radius:5px}
+#brand{position:absolute;left:56px;top:86px}
+#brand .kicker{font-size:30px;padding:10px 22px}
+#brand img{height:72px}
+#handle{position:absolute;right:56px;top:96px;text-align:right;font:800 28px "InterX";color:rgba(255,255,255,.85);letter-spacing:.5px}
+.flash{position:absolute;inset:0;background:#fff;opacity:0}
+.cta-box{position:absolute;left:110px;right:110px;top:740px;border-radius:40px;background:var(--a);color:var(--d);text-align:center;padding:40px 30px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.cta-box small{display:block;font:800 40px "InterX";letter-spacing:4px}
+.cta-box b{display:block;font-weight:900;font-size:120px;line-height:1.05;letter-spacing:-2px}
+.follow{position:absolute;left:50%;top:1060px;transform:translateX(-50%);background:#fff;color:#111;font:800 44px "InterX";padding:22px 56px;border-radius:999px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.cursor{position:absolute;width:90px;height:90px;left:640px;top:1200px}
+.ticker{position:absolute;left:0;right:0;top:1640px;height:54px;font-size:28px !important;background:var(--a);color:var(--d);font:900 34px "MontX";display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+.clean #stage{background:#f6f5f2;color:#111}
+.clean #bg{background:#f6f5f2}
+.clean .blob{opacity:.35 !important;filter:blur(140px)}
+.clean #grain{opacity:.035}
+.clean .head{color:#0d0f14;text-shadow:none}
+.clean .hl{color:var(--p)}
+.clean .vign{background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+.clean .glass{background:rgba(255,255,255,.92);border:1px solid rgba(0,0,0,.06);box-shadow:0 30px 70px rgba(15,20,40,.18);backdrop-filter:none}
+.clean .glass .head{color:#0d0f14}
+.clean .glow{opacity:.25}
+.clean .ring circle{stroke:rgba(0,0,0,.18)}
+.clean .num{color:var(--p);text-shadow:none}
+.clean .browser{box-shadow:0 40px 90px rgba(15,20,40,.25)}
+.clean .cw{color:#0d0f14;-webkit-text-stroke:0;text-shadow:0 2px 0 rgba(255,255,255,.9),0 6px 18px rgba(255,255,255,.8)}
+.clean .cw.on{background:var(--p);color:#fff}
+.clean #handle{color:rgba(0,0,0,.55)}
+.clean #prog{background:rgba(0,0,0,.08)}
+.clean .particle{background:var(--p)}
+.clean .kicker{background:#0d0f14;color:#fff}
+.clean .credit{color:#fff}
+.clean .cta-box{background:var(--p);color:#fff}
+.grp.onphoto .cw{color:#fff !important;-webkit-text-stroke:3px rgba(0,0,0,.9) !important;text-shadow:0 4px 0 #000,0 8px 26px rgba(0,0,0,.8) !important}
+.grp.onphoto .cw.on{background:var(--a) !important;color:#0d0f14 !important;-webkit-text-stroke:0 !important;text-shadow:none !important}
+</style></head>
+<body><div id="stage">
+  <div id="bg" class="layer"></div>
+  <div id="scenes" class="layer"></div>
+  <canvas id="grain" width="1480" height="2320"></canvas>
+  <div id="cap"></div>
+  <div id="ui"><div id="prog"><div id="progf"></div></div><div id="brand"></div><div id="handle"></div></div>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script src="engine.js"></script>
+</body></html>
